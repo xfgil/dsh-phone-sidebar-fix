@@ -1,0 +1,11 @@
+# dsh-phone-sidebar-fix bundle patch.
+#
+# 一行 insert 把整个插件挂进 profile。宿主侧的 index.js 是空壳，浏览器侧的
+# client.js 靠 package.json 的 `dsh.client` 跟着这一行走（只有名字与裸包名
+# 一致的那一行才携带 Client 模块，所以这条 id 必须写作 dsh-phone-sidebar-fix）。
+#
+# 这里不放 config：配置层交给 profile patch 独占，避免设置页保存时报
+# "overridden by a home patch or command-line overlay"。
+- insert:
+    - id: dsh-phone-sidebar-fix
+      name: 'dsh-phone-sidebar-fix'
